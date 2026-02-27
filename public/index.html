@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Animesh Srivastava - Software Developer Portfolio" />
+  <meta name="author" content="Animesh Srivastava" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Animesh Srivastava | Portfolio" />
+  <meta property="og:description" content="Explore projects, skills, and AI work by Animesh Srivastava" />
+  <meta property="og:image" content="%PUBLIC_URL%/preview.png" />
+  <meta property="og:type" content="website" />
+
+  <title>Animesh's Portfolio</title>
+
+  <!-- Fonts, Tailwind, Animations -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; }
+      100% { text-shadow: 0 0 15px #00f, 0 0 25px #00f; }
+    }
+
+    .glow-text {
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #00ffff 0%, #79db1f 50%, #00ffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 2s linear infinite;
+    }
+
+    .neon-btn {
+      border: 2px solid #00ffc8;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: #00b3ff;
+      font-weight: bold;
+      box-shadow: 0 0 10px #05e3ef, 0 0 20px #33ff00;
+      transition: all 0.3s ease-in-out;
+      display: inline-block;
+    }
+
+    .neon-btn:hover {
+      background-color: #04ff00;
+      color: #000;
+      box-shadow: 0 0 20px #3cff00, 0 0 30px #00ff04;
+    }
+
+    .cursor-glow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #b30303;
+  border-radius: 50%;
+  pointer-events: none; /* Ensures it doesn't block clicks */
+  box-shadow: 0 0 10px #e80f03, 0 0 20px #00ffff;
+  animation: fadeOut 1s ease-out forwards;
+  z-index: 1; /* Ensure it's behind interactive elements */
+}
+
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<!-- Hero Section -->
+<section
+  id="hero"
+  class="relative h-screen w-full bg-cover bg-center z-10 flex items-center justify-center"
+  style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');"
+>
+  <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center text-center p-4">
+    <h1 class="text-5xl md:text-6xl font-bold text-blue-500 glow-text">Animesh Srivastava</h1>
+    <p class="mt-4 text-xl md:text-2xl text-gray-300 shimmer-text">
+      Full Stack Developer | AI Enthusiast
+    </p>
+    <a href="#projects" class="mt-6 neon-btn">Explore Projects</a>
+    <a
+      href="/Animesh-CV.pdf"
+      download="Animesh-CV.pdf"
+      class="mt-4 neon-btn"
+    >
+      Download Resume
+    </a>
+  </div>
+</section>
+
+<body class="bg-black text-white overflow-x-hidden">
+
+  <!-- Root for React (optional if used later) -->
+  <div id="root"></div>
+  
+
+  <!-- Navbar -->
+  <nav class="bg-black bg-opacity-80 fixed w-full top-0 z-50 shadow-lg border-b border-cyan-400">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-cyan-300 text-xl font-bold">Animesh's Portfolio</h1>
+      <div class="space-x-6 text-white">
+        <a href="#hero" class="hover:text-cyan-300">Home</a>
+        <a href="#projects" class="hover:text-cyan-300">Projects</a>
+        <a href="#contact" class="hover:text-cyan-300">Contact</a>
+        <a href="/Resume.pdf" download class="hover:text-cyan-300">Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Particles Background -->
+  <div id="tsparticles" class="fixed top-0 left-0 w-full h-full z-0"></div>
+
+  
+
+  <!-- Projects -->
+  <section id="projects" class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-400 shimmer-text mb-12">Projects & Expertise</h2>
+    <div class="grid md:grid-cols-3 gap-10 text-center">
+      <!-- Card 1 -->
+      <div class="bg-neutral-900 border border-gray-700 rounded-lg p-6 shadow-lg hover:shadow-blue-500/50 transition duration-300 transform hover:-translate-y-2 hover:scale-105">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/artificial-intelligence.png" class="mx-auto mb-4 animate-bounce" />
+        <h3 class="text-xl font-semibold mb-2 shimmer-text">AI Research</h3>
+        <p class="text-gray-400">Exploring Trustworthy AI and real-time danger detection with deep learning.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-neutral-900 border border-gray-700 rounded-lg p-6 shadow-lg hover:shadow-blue-500/50 transition duration-300 transform hover:-translate-y-2 hover:scale-105">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/laptop-coding.png" class="mx-auto mb-4 animate-bounce" />
+        <h3 class="text-xl font-semibold mb-2 shimmer-text">Web Development</h3>
+        <p class="text-gray-400">Sleek and scalable UIs with React, Tailwind, Bootstrap, and Flask.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-neutral-900 border border-gray-700 rounded-lg p-6 shadow-lg hover:shadow-blue-500/50 transition duration-300 transform hover:-translate-y-2 hover:scale-105">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/graph.png" class="mx-auto mb-4 animate-bounce" />
+        <h3 class="text-xl font-semibold mb-2 shimmer-text">Data Projects</h3>
+        <p class="text-gray-400">Predictive urbanism and churn modeling using Python, ML, and Power BI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 px-6 bg-black text-center text-white relative z-10">
+    <h2 class="text-3xl font-bold shimmer-text mb-6">Contact Me</h2>
+    <p style="font-weight: bold;">Email: <a href="mailto:animeshsrivastava528@gmail.com" class="text-cyan-400 underline">animeshsrivastava528@gmail.com</a></p>
+    <p style="font-weight: bold;">GitHub: <a href="https://github.com/Animesh-UI" target="_blank" class="text-cyan-400 underline">Animesh-UI</a></p>
+     <p style="font-weight: bold;">LinkedIn: <a href="https://www.linkedin.com/in/animesh-s-906a1a214/" target="_blank" class="text-cyan-400 underline">Animesh-Link</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-center py-6 border-t border-cyan-400">
+    <p class="text-gray-500">© 2025 Animesh Srivastava. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+    tsParticles.load("tsparticles", {
+      fullScreen: { enable: false },
+      background: { color: { value: "#000000" } },
+      particles: {
+        number: { value: 80 },
+        color: { value: "#00ffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.3 },
+        size: { value: 3 },
+        move: {
+          enable: true,
+          speed: 1.5,
+          direction: "none",
+          outModes: { default: "bounce" }
+        },
+        links: {
+          enable: true,
+          color: "#00ffff",
+          distance: 120,
+          opacity: 0.2
+        }
+      },
+      interactivity: {
+        events: { onHover: { enable: true, mode: "repulse" } },
+        modes: { repulse: { distance: 80 } }
+      }
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      const circle = document.createElement("div");
+      circle.className = "cursor-glow";
+      circle.style.left = `${e.pageX}px`;
+      circle.style.top = `${e.pageY}px`;
+      document.body.appendChild(circle);
+      setTimeout(() => circle.remove(), 1000);
+    });
+  </script>
+
+</body>
+</html>
